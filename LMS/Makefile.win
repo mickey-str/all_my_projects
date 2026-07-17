@@ -1,0 +1,73 @@
+# Project: LMS
+# Makefile created by Dev-C++ 5.11
+
+CPP      = g++.exe
+CC       = gcc.exe
+WINDRES  = windres.exe
+OBJ      = main.o View/control.o app/startWin.o app/loginWin.o app/mainWin.o app/data.o public/file.o public/list.o app/chgePwd.o public/public.o app/mainWin/sysManage.o app/mainWin/orderManage.o app/mainWin/storeManage.o app/mainWin/tansmit.o app/mainWin/analy.o app/mainWin/service.o
+LINKOBJ  = main.o View/control.o app/startWin.o app/loginWin.o app/mainWin.o app/data.o public/file.o public/list.o app/chgePwd.o public/public.o app/mainWin/sysManage.o app/mainWin/orderManage.o app/mainWin/storeManage.o app/mainWin/tansmit.o app/mainWin/analy.o app/mainWin/service.o
+LIBS     = -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib" -L"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/lib" -static-libgcc -leasyx
+INCS     = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include"
+CXXINCS  = -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include" -I"C:/Program Files (x86)/Dev-Cpp/MinGW64/lib/gcc/x86_64-w64-mingw32/4.9.2/include/c++"
+BIN      = LMS.exe
+CXXFLAGS = $(CXXINCS) 
+CFLAGS   = $(INCS) 
+RM       = rm.exe -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
+
+View/control.o: View/control.cpp
+	$(CPP) -c View/control.cpp -o View/control.o $(CXXFLAGS)
+
+app/startWin.o: app/startWin.cpp
+	$(CPP) -c app/startWin.cpp -o app/startWin.o $(CXXFLAGS)
+
+app/loginWin.o: app/loginWin.cpp
+	$(CPP) -c app/loginWin.cpp -o app/loginWin.o $(CXXFLAGS)
+
+app/mainWin.o: app/mainWin.cpp
+	$(CPP) -c app/mainWin.cpp -o app/mainWin.o $(CXXFLAGS)
+
+app/data.o: app/data.cpp
+	$(CPP) -c app/data.cpp -o app/data.o $(CXXFLAGS)
+
+public/file.o: public/file.c
+	$(CPP) -c public/file.c -o public/file.o $(CXXFLAGS)
+
+public/list.o: public/list.c
+	$(CPP) -c public/list.c -o public/list.o $(CXXFLAGS)
+
+app/chgePwd.o: app/chgePwd.cpp
+	$(CPP) -c app/chgePwd.cpp -o app/chgePwd.o $(CXXFLAGS)
+
+public/public.o: public/public.c
+	$(CPP) -c public/public.c -o public/public.o $(CXXFLAGS)
+
+app/mainWin/sysManage.o: app/mainWin/sysManage.cpp
+	$(CPP) -c app/mainWin/sysManage.cpp -o app/mainWin/sysManage.o $(CXXFLAGS)
+
+app/mainWin/orderManage.o: app/mainWin/orderManage.cpp
+	$(CPP) -c app/mainWin/orderManage.cpp -o app/mainWin/orderManage.o $(CXXFLAGS)
+
+app/mainWin/storeManage.o: app/mainWin/storeManage.cpp
+	$(CPP) -c app/mainWin/storeManage.cpp -o app/mainWin/storeManage.o $(CXXFLAGS)
+
+app/mainWin/tansmit.o: app/mainWin/tansmit.cpp
+	$(CPP) -c app/mainWin/tansmit.cpp -o app/mainWin/tansmit.o $(CXXFLAGS)
+
+app/mainWin/analy.o: app/mainWin/analy.cpp
+	$(CPP) -c app/mainWin/analy.cpp -o app/mainWin/analy.o $(CXXFLAGS)
+
+app/mainWin/service.o: app/mainWin/service.cpp
+	$(CPP) -c app/mainWin/service.cpp -o app/mainWin/service.o $(CXXFLAGS)
